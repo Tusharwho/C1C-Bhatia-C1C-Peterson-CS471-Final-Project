@@ -1,0 +1,17 @@
+# Dataset and derived crops (large; rebuilt automatically)
+data/
+crop_cache/
+synthetic_data/
+
+# Training scratch files (the final checkpoint outputs/best_aircraft_classifier.pt IS committed)
+outputs/models/
+outputs/*_resume.pt
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+~$*.docx

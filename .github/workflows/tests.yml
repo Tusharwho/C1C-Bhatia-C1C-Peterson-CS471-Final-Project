@@ -1,0 +1,27 @@
+name: correctness-tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Run correctness tests T1-T8
+        run: python -m pytest -v
+      - name: Smoke-test the full training pipeline on synthetic data
+        run: |
+          python tests/synthetic.py /tmp/synthetic_data
+          python train.py --data-dir /tmp/synthetic_data --models scratch_cnn resnet18_probe --quick --no-imagenet \
+                          --out-dir /tmp/smoke_outputs --cache-dir /tmp/smoke_cache --n-examples 0
+          python predict.py --checkpoint /tmp/smoke_outputs/best_aircraft_classifier.pt /tmp/synthetic_data/img0000.jpg

@@ -1,0 +1,14 @@
+# Python 3.10 - 3.13. Install with:  pip install -r requirements.txt
+# For an NVIDIA GPU, first install the CUDA build of torch/torchvision from https://pytorch.org/get-started/locally/
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+pillow>=10.0
+matplotlib>=3.8
+seaborn>=0.13
+tqdm>=4.66
+tabulate>=0.9        # tables in outputs/RESULTS.md
+kagglehub>=0.3       # optional: `python train.py --download`
+pytest>=8.0          # correctness tests T1-T8
