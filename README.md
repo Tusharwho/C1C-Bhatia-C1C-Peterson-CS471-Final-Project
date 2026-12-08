@@ -100,6 +100,10 @@ Open `aircraft_cnn_classifier.ipynb` (VS Code or Jupyter) and *Run All*. It walk
 filtering, split, baselines, models, test evaluation, confusion matrix, size analysis, demo predictions, tests) and
 loads the trained model from `outputs/` rather than retraining. It calls the same `aircraft/` code as the scripts.
 
+`aircraft_cnn_classifier_results.ipynb` is the standalone version with all cell outputs saved, so the results can be
+read on GitHub without running anything. `aircraft_demo.ipynb` loads the saved weights for a quick live demo; set
+`DATA_DIR` in its first code cell to your local copy of the dataset.
+
 After training, commit the results so they're visible on GitHub:
 ```bash
 git add outputs/ examples/ && git commit -m "Add trained model and results" && git push
@@ -170,6 +174,8 @@ aircraft/                 the pipeline, shared by the scripts, notebook and test
 train.py                  train + evaluate + save everything to outputs/
 predict.py                run the trained model on images
 aircraft_cnn_classifier.ipynb   step-by-step walkthrough
+aircraft_cnn_classifier_results.ipynb   standalone notebook, fully run with outputs (full training run)
+aircraft_demo.ipynb       live demo: loads saved weights and predicts, no retraining
 tests/                    correctness tests T1-T8 + synthetic dataset generator
 outputs/                  trained model, metrics and figures (committed after training)
 examples/                 held-out test crops for the predict.py demo
